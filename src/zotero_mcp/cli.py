@@ -1233,13 +1233,13 @@ def _build_parser() -> argparse.ArgumentParser:
                                       help="Path to semantic search configuration file")
 
     # Update command
-    update_parser = subparsers.add_parser("update", help="Update zotero-mcp to the latest version")
+    update_parser = subparsers.add_parser("update", help="Check research-mcp release metadata (installation disabled)")
     update_parser.add_argument("--check-only", action="store_true",
                               help="Only check for updates without installing")
     update_parser.add_argument("--force", action="store_true",
-                              help="Force update even if already up to date")
+                              help="Legacy option; software installation is disabled")
     update_parser.add_argument("--method", choices=["pip", "uv", "conda", "pipx"],
-                              help="Override auto-detected installation method")
+                              help="Legacy option; software installation is disabled")
 
     # Version command
     subparsers.add_parser("version", help="Print version information")
@@ -1670,6 +1670,8 @@ def main():
                 print(f"Latest version: {result.get('latest_version', 'Unknown')}")
                 print(f"Update needed: {result.get('needs_update', False)}")
                 print(f"Status: {result.get('message', 'Unknown')}")
+                if not result.get("success"):
+                    sys.exit(1)
             else:
                 if result.get('success'):
                     print("✅ Update completed successfully!")

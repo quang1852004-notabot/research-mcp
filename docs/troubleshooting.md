@@ -84,7 +84,7 @@ Stop any running zotero-mcp server (quit the MCP client that started it) before 
 
 ## Update issues
 
-- **Update command fails**: Check your internet connection and try `zotero-mcp update --force`
-- **Configuration lost after update**: The update process preserves configs automatically, but check `~/.config/zotero-mcp/` for backup files
+- **Update command fails**: Use `zotero-mcp update --check-only` to check fork release metadata. If metadata is unavailable, check the fork's GitHub releases manually; in-process installation and `--force` are disabled.
+- **Configuration lost after update**: Before manually installing a reviewed fork commit, make a private backup of your configuration and index. The read-only release check does not change either.
 
 For more help, try the [discussions](https://github.com/54yyyu/zotero-mcp/discussions) or the [Discord](https://discord.gg/BvgjbcBUqg).

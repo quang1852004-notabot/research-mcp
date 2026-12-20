@@ -145,7 +145,7 @@ The base install covers search, reading, annotations, and writes. Heavier featur
 | `scite` | [Scite](https://scite.ai) citation tallies and retraction alerts (no account needed) | `pip install "zotero-mcp-server[scite]"` |
 | `all` | Everything above | `pip install "zotero-mcp-server[all]"` |
 
-Update any time with `zotero-mcp update`.
+**research-mcp fork:** Check published fork release metadata with `zotero-mcp update --check-only`. In-process software installation (including `--force`) is disabled. Review and install an approved fork commit separately; a release tag alone is not a security check. This does not affect `zotero-mcp update-db` (semantic indexing).
 
 ## MCP server or agent skill?
 
